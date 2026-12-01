@@ -16,7 +16,7 @@ static const aap_model_t k_models[] = {
     { 0x2420, "AirPods Pro 2 (USB-C)",       ",A3047,A3048,A3049,",    NC2,   6 },
     { 0x0a20, "AirPods Max",                 ",A2096,",                AF_EAR_DETECT | AF_NC_MODES | AF_SINGLE, 8 },
     { 0x1f20, "AirPods Max (USB-C)",         ",A3184,",                AF_EAR_DETECT | AF_NC_MODES | AF_SINGLE, 9 },
-    { 0x2720, "AirPods Pro 3",               "",                       NC2,   7 },   /* model numbers not confirmed: BLE id only */
+    { 0x2720, "AirPods Pro 3",               ",A3064,",                NC2,   7 },   /* A3064 confirmed on a real pair (About page); other bud/case numbers unconfirmed */
 };
 static const aap_model_t k_unknown = { 0, "AirPods", "", BASIC, 0 };
 
