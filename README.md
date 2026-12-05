@@ -55,8 +55,8 @@ These are renders of the real page code with mock data (`tools/ui_preview`), not
 |---|---|
 | iPod | iPod nano 7th generation, firmware 1.1.2, running [NanoApps](https://github.com/nfzerox/NanoApps) |
 | Computer for the install | macOS (tested) or Linux (whatever NanoApps' own installer supports) |
-| AirPods, **tested** | AirPods Pro 2 (USB-C), AirPods Pro 3 (A3064) |
-| AirPods, supported on paper | AirPods 1, 2, 3, 4 (and 4 with ANC), Pro, Pro 2, Max, Max (USB-C) |
+| AirPods, **tested** | AirPods Pro 2 (USB-C), AirPods Pro 3 (A3064), Max (USB-C) |
+| AirPods, supported on paper | AirPods 1, 2, 3, 4 (and 4 with ANC), Pro, Pro 2, Max |
 
 "On paper" means the page knows what each model can do (from published protocol documentation) but I have only
 been able to try one. The page is built to fall back to the basics (batteries) for anything it does not
