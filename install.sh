@@ -54,6 +54,7 @@ need make
 
 case "$(uname -s)" in
     Darwin|Linux) ;;
+    MINGW*|MSYS*|CYGWIN*) die "NanoApps' installer runs on macOS and Linux only. On Windows, run install.ps1 (it uses WSL 2)" ;;
     *) die "NanoApps' installer runs on macOS and Linux only" ;;
 esac
 
@@ -71,6 +72,43 @@ checkout() {   # checkout DIR
         die "$dir is at ${head:0:12}, but this release is made for NanoApps ${NANOAPPS_COMMIT:0:12}.
        Check it out (git -C $dir checkout $NANOAPPS_COMMIT) or point --nanoapps at a fresh directory."
     fi
+    if grep -qi microsoft /proc/sys/kernel/osrelease 2>/dev/null; then wsl_reconnect_fix "$dir"; fi
+}
+
+# WSL (install.ps1): the iPod reaches WSL through usbipd. When NanoApps reloads the iPod's media before a restart,
+# the iPod drops off USB for a few seconds and usbipd attaches it again, but NanoApps looks for the disk only once,
+# at once, and stops with "iPod volume did not return before restart". Make that one lookup wait for the disk.
+wsl_reconnect_fix() {   # wsl_reconnect_fix DIR
+    grep -q '_n7_reconnect_wait' "$1/start" && return 0
+    python3 - "$1/start" <<'PY' || die "could not adapt NanoApps' start for WSL"
+import sys
+path = sys.argv[1]
+src = open(path).read()
+call_old = "        elif not self.wait_connected() or not self.reconnect_after_restart():\n"
+call_new = "        elif not self.wait_connected() or not self._n7_reconnect_wait():\n"
+def_old = "    def reconnect_after_restart(self):\n"
+def_new = '''    def _n7_reconnect_wait(self, timeout=80):
+        """WSL + usbipd: wait until the iPod is back and stays on the same disk for two lookups in a row."""
+        time.sleep(4)                     # let it drop off USB first, if it is going to
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            try:
+                if self.reconnect_after_restart():
+                    first = self._dev
+                    time.sleep(2)
+                    if self.reconnect_after_restart() and self._dev == first:
+                        return True
+            except subprocess.CalledProcessError:
+                pass
+            time.sleep(2)
+        return False
+
+''' + def_old
+if src.count(call_old) != 1 or src.count(def_old) != 1:
+    sys.exit("start: unexpected contents")
+open(path, "w").write(src.replace(call_old, call_new).replace(def_old, def_new))
+PY
+    note "adapted NanoApps' start to wait for the iPod over usbipd (WSL)"
 }
 
 patch_file="$HERE/integration/nanoapps-aap.patch"

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `install.ps1`: install from Windows. Runs `install.sh` in WSL 2 and attaches the iPod to it with usbipd-win
+  (re-attaching it across the iPod's restarts). Tested on Windows 11 (Ubuntu in WSL 2) with an iPod nano 7G.
+- `install.sh`: under WSL, NanoApps' checkout waits for the iPod to come back over usbipd before restarting it
+  (it used to stop with "iPod volume did not return before restart").
+
 ## 0.1.0 - first public release
 
 - AirPods page for the iPod nano 7G (NanoApps app `aap_ctl`): battery for left bud, right bud and case with
