@@ -135,18 +135,6 @@ drops off USB for a few seconds and usbipd attaches it again, but NanoApps looks
 with "iPod volume did not return before restart". `install.sh` makes that one lookup in its own NanoApps checkout
 wait (up to 80 seconds) for the iPod to come back.
 
-**Removing the Windows setup afterwards.** The app stays on the iPod. In an administrator PowerShell:
-
-```powershell
-usbipd unbind --all                          # stop sharing the iPod with WSL
-wsl --unregister Ubuntu                      # deletes Ubuntu and everything in it, the build included
-winget uninstall --exact dorssel.usbipd-win
-wsl --uninstall                              # removes WSL itself
-```
-
-`wsl --install` also turned on the Windows feature *Virtual Machine Platform*; to turn it off as well, run
-`dism /online /disable-feature /featurename:VirtualMachinePlatform` and restart.
-
 ### Prebuilt files
 
 Each [release](../../releases) has `n7airpods-<version>-prebuilt.zip` with `Apps/AirPods.nanoapp` and
